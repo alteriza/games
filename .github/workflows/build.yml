@@ -20,7 +20,7 @@ jobs:
           bundle-id: "com.spaceshooter.ihs"
           love-package: "./game.love"
           love-ref: "11.5"
-          resource-path: "./assets/android/res"
+          resource-path: "./res"
           icon-specifier: "@mipmap/app"
           product-name: "SpaceShooter"
           output-folder: "./dist"
