@@ -1,0 +1,32 @@
+name: Build APK SpaceShooter
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Kode
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        id: build-love
+        uses: love-actions/love-actions-android@v2
+        with:
+          app-name: "SpaceShooter"
+          bundle-id: "com.spaceshooter.ihs"
+          love-package: "./game.love"
+          love-ref: "11.5"
+          resource-path: "./assets/android/res"
+          icon-specifier: "@mipmap/app"
+          product-name: "SpaceShooter"
+          output-folder: "./dist"
+
+      - name: Unggah Hasil APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpaceShooter-Android-Debug
+          path: ./dist/SpaceShooter-debug.apk
